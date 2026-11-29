@@ -1,10 +1,13 @@
 node_modules/
+vendor/
 .env
 .env.*
+!.env.example
 dist/
 build/
 .next/
 *.log
+*.sqlite
+*.sqlite3
 composer.phar
-storage/*.key
-/storage/logs/
+.DS_Store
