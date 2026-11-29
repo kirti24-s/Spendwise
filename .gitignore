@@ -5,3 +5,6 @@ dist/
 build/
 .next/
 *.log
+composer.phar
+storage/*.key
+/storage/logs/
