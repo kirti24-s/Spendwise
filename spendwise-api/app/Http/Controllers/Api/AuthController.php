@@ -13,9 +13,9 @@ class AuthController extends Controller
     public function register(Request $request)
     {
         $validated = $request->validate([
-            'name' => 'required|string|max:120',
-            'email' => 'required|email|unique:users,email',
-            'password' => 'required|string|min:6',
+            'name' => 'required|string|max:255',
+            'email' => 'required|string|email|max:255|unique:users,email',
+            'password' => 'required|string|min:6|confirmed',
         ]);
 
         $user = User::create([
@@ -24,68 +24,62 @@ class AuthController extends Controller
             'password' => Hash::make($validated['password']),
         ]);
 
-        $defaultBudgets = [
-            ['workspace' => 'personal', 'category' => 'Food & Groceries', 'monthly_limit' => 10000],
-            ['workspace' => 'personal', 'category' => 'Rent & Bills', 'monthly_limit' => 25000],
-            ['workspace' => 'personal', 'category' => 'Shopping & Leisure', 'monthly_limit' => 8000],
-            ['workspace' => 'business', 'category' => 'Software & Cloud', 'monthly_limit' => 10000],
-            ['workspace' => 'business', 'category' => 'Office & Utilities', 'monthly_limit' => 8000],
-            ['workspace' => 'business', 'category' => 'Travel & Meals', 'monthly_limit' => 12000],
-        ];
-
-        foreach ($defaultBudgets as $b) {
-            $user->budgets()->create($b);
-        }
-
-        $token = $user->createToken('spendwise-react-client')->plainTextToken;
+        $token = $user->createToken('spendwise-auth-token')->plainTextToken;
 
         return response()->json([
-            'message' => 'Account created successfully.',
-            'user' => $user,
+            'user' => [
+                'id' => $user->id,
+                'name' => $user->name,
+                'email' => $user->email,
+            ],
             'token' => $token,
         ], 201);
     }
 
     public function login(Request $request)
     {
-        $request->validate([
-            'email' => 'required|email',
+        $validated = $request->validate([
+            'email' => 'required|string|email',
             'password' => 'required|string',
         ]);
 
-        $user = User::where('email', $request->email)->first();
+        $user = User::where('email', $validated['email'])->first();
 
-        if (! $user || ! Hash::check($request->password, $user->password)) {
+        if (! $user || ! Hash::check($validated['password'], $user->password)) {
             throw ValidationException::withMessages([
-                'email' => ['The provided credentials are incorrect.'],
+                'email' => ['Invalid email or password.'],
             ]);
         }
 
-        $token = $user->createToken('spendwise-react-client')->plainTextToken;
+        // Revoke old tokens so each login is clean
+        $user->tokens()->delete();
+        $token = $user->createToken('spendwise-auth-token')->plainTextToken;
 
         return response()->json([
-            'message' => 'Logged in successfully.',
-            'user' => $user,
+            'user' => [
+                'id' => $user->id,
+                'name' => $user->name,
+                'email' => $user->email,
+            ],
             'token' => $token,
         ]);
     }
 
-    public function user(Request $request)
-    {
-        return response()->json($request->user());
-    }
-
     public function me(Request $request)
     {
-        return response()->json(['user' => $request->user()]);
+        return response()->json([
+            'user' => [
+                'id' => $request->user()->id,
+                'name' => $request->user()->name,
+                'email' => $request->user()->email,
+            ],
+        ]);
     }
 
     public function logout(Request $request)
     {
-        $request->user()->currentAccessToken()->delete();
+        $request->user()->currentAccessToken()?->delete();
 
-        return response()->json([
-            'message' => 'Logged out successfully.',
-        ]);
+        return response()->json(['message' => 'Logged out successfully.']);
     }
 }

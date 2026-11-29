@@ -20,12 +20,11 @@ class Expense extends Model
         'entry_date',
         'payment_method',
         'tax_deductible',
-        'note',
+        'notes',
     ];
 
     protected $casts = [
         'amount' => 'float',
-        'entry_date' => 'date:Y-m-d',
         'tax_deductible' => 'boolean',
     ];
 
