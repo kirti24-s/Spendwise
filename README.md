@@ -1,48 +1,116 @@
-# SpendWise Full-Stack (Multi-User Personal & Business Ledger)
+💰 SpendWise – Personal & Business Expense Tracker
 
-A multi-user expense and budget tracker built with **React + Vite + Tailwind CSS** and **Laravel 11/12 + Sanctum + MySQL**.
+SpendWise is a responsive expense management web application designed to help users track their income, expenses, and budgets efficiently. It provides separate Personal and Business workspaces, allowing users to manage their finances independently and monitor their spending habits.
 
-## Key Features
-- **Full User Registration & Login (`/api/register`, `/api/login`, `/api/logout`):** Every user gets their own isolated account via Laravel Sanctum Bearer tokens.
-- **Clean Slate (Zero Pre-Filled Amounts):** New accounts start at `₹0.00` with no pre-seeded dummy transactions or fake balances.
-- **Per-User Data Isolation:** All expenses, income records, and category budgets are scoped strictly to `auth()->id()`.
-- **Dual Workspaces:** Switch seamlessly between **Personal** and **Business** ledgers.
+✨ Features
 
-## Setup Instructions (Windows + XAMPP)
+- User Authentication: Secure user registration and login using Laravel Sanctum token authentication.
+- Personal & Business Workspaces: Separate workspaces to manage personal and business finances.
+- Income & Expense Tracking: Manage and monitor financial transactions in real time.
+- Monthly Budget Tracking: Set monthly budgets for different spending categories.
+- Financial Overview: Automatically calculate total income, expenses, net balance, and budget utilization.
+- Secure Data Management: Ensure each user's financial information remains isolated.
+- Responsive UI: User-friendly interface designed for different screen sizes.
 
-### 1. Backend (`spendwise-api`)
-1. Create a fresh Laravel project (or use your existing `spendwise-api` folder) and install Sanctum if not already installed:
-   ```cmd
-   composer create-project laravel/laravel spendwise-api
-   cd spendwise-api
-   php artisan install:api
-   ```
-2. Copy everything inside `backend/` from this ZIP into your `spendwise-api/` folder:
-   ```cmd
-   xcopy ..\backend\* . /E /Y
-   ```
-3. Configure `.env` for your XAMPP MySQL port (`3307`) and database (`spendwise_db`):
-   ```env
-   DB_CONNECTION=mysql
-   DB_HOST=127.0.0.1
-   DB_PORT=3307
-   DB_DATABASE=spendwise_db
-   DB_USERNAME=root
-   DB_PASSWORD=
-   ```
-4. Reset and migrate the database (creates clean empty tables with zero pre-filled money):
-   ```cmd
-   php artisan config:clear
-   php artisan migrate:fresh --seed
-   php artisan serve
-   ```
+🛠️ Tech Stack
 
-### 2. Frontend (`frontend`)
-1. Open a new terminal in `frontend/`:
-   ```cmd
-   cd frontend
-   npm install
-   npm run dev
-   ```
-2. Open `http://localhost:5173`, click **Create Account**, register your user, and start tracking from `₹0.00`.
-"# Spendwise" 
+Category| Technologies
+Frontend| React.js, Vite, Tailwind CSS
+Backend| PHP, Laravel
+API| Laravel REST API
+Authentication| Laravel Sanctum
+Database| MySQL
+Database Management| phpMyAdmin
+
+📂 Project Structure
+
+SpendWise/
+│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   └── package.json
+│
+└── backend/
+    ├── app/
+    ├── routes/
+    ├── database/
+    ├── config/
+    └── .env
+
+Note: Adjust the folder names according to your actual project structure.
+
+🚀 Getting Started
+
+Prerequisites
+
+Make sure you have installed:
+
+- Node.js and npm
+- PHP
+- Composer
+- MySQL
+- Laravel
+
+1. Clone the Repository
+
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd SpendWise
+
+2. Backend Setup
+
+Navigate to the Laravel backend directory:
+
+cd backend
+composer install
+
+Create your environment file:
+
+cp .env.example .env
+
+Generate the application key:
+
+php artisan key:generate
+
+Configure your MySQL database credentials in the ".env" file.
+
+Run database migrations:
+
+php artisan migrate
+
+Start the Laravel development server:
+
+php artisan serve
+
+3. Frontend Setup
+
+Open another terminal and navigate to the frontend directory:
+
+cd frontend
+npm install
+
+Start the React development server:
+
+npm run dev
+
+🔐 Security
+
+- Laravel Sanctum for token-based authentication.
+- Protected API endpoints.
+- User-specific financial data access.
+- Secure authentication and session management.
+
+🎯 Project Objective
+
+The main objective of SpendWise is to simplify financial management by providing a centralized platform for tracking personal and business expenses, managing monthly budgets, and understanding spending patterns.
+
+👩‍💻 Developer
+
+Kirti Sheth
+
+- GitHub: "kirti24-s" (https://github.com/kirti24-s)
+- Portfolio: "kirti-sheth.vercel.app" (https://kirti-sheth.vercel.app)
+
+---
+
+⭐ If you find this project useful, consider giving it a star!
